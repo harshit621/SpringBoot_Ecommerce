@@ -32,25 +32,15 @@ public class SecurityConfig {
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         // Public
-//                        .requestMatchers("/api/auth/**").permitAll()
-//                        .requestMatchers("/api/webhooks/**").permitAll()
-//                        .requestMatchers(HttpMethod.GET, "/api/products").permitAll()
-//                        // POST products: only ADMIN
-//                        .requestMatchers(HttpMethod.POST, "/api/products").hasRole("ADMIN")
-//                        // Protected - require authenticated user
-//                        .requestMatchers("/api/cart/**").authenticated()
-//                        .requestMatchers("/api/orders/**").authenticated()
-//                        .anyRequest().authenticated()
-
-                                .requestMatchers("/api/auth/**").permitAll()
-                                .requestMatchers("/api/webhooks/**").permitAll()
-                                .requestMatchers(HttpMethod.GET, "/api/products").permitAll()
-                                // POST products: only ADMIN
-                                .requestMatchers(HttpMethod.POST, "/api/products").permitAll()
-                                // Protected - require authenticated user
-                                .requestMatchers("/api/cart/**").permitAll()
-                                .requestMatchers("/api/orders/**").permitAll()
-                                .anyRequest().authenticated()
+                       .requestMatchers("/api/auth/**").permitAll()
+                       .requestMatchers("/api/webhooks/**").permitAll()
+                       .requestMatchers(HttpMethod.GET, "/api/products").permitAll()
+                       // POST products: only ADMIN
+                       .requestMatchers(HttpMethod.POST, "/api/products").hasRole("ADMIN")
+                       // Protected - require authenticated user
+                       .requestMatchers("/api/cart/**").authenticated()
+                       .requestMatchers("/api/orders/**").authenticated()
+                       .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();
